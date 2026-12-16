@@ -297,7 +297,13 @@ func main() {
 		}
 		s := c(dim, "ctx ") + bar(p, 10) + " " + c(pctColor(p), fmt.Sprintf("%.0f%%", p))
 		if cw.ContextWindowSize > 0 {
-			s += c(dim, " of "+tokens(cw.ContextWindowSize))
+			configured := configuredWindow(in.Model.ID, cw.ContextWindowSize, loadSettings(in.Workspace.ProjectDir))
+			limit, exact := contextLimit(configured, cw.ContextWindowSize, cw.TotalInputTokens, cw.UsedPercentage)
+			of := " of "
+			if !exact {
+				of += "~"
+			}
+			s += c(dim, of+tokens(limit))
 		}
 		line2 = append(line2, s)
 	}

@@ -38,6 +38,15 @@ The branch icon needs a [Nerd Font](https://www.nerdfonts.com/). Without one, se
 `STATUSLINE_ASCII=1` (for example in the `env` block of `settings.json`) to use
 plain-text labels for the branch and agent.
 
+## Context limit
+
+`ctx 23% of 400k` is measured against your auto-compact window, not the model's
+full context window. Claude Code doesn't report that window, so it is read from
+`CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `autoCompactWindow` in your user, project and
+local settings. If the reported percentage doesn't fit (for example under
+`--autocompact`), the limit is estimated from the percentage and shown with a `~`.
+With auto-compact off, it is the model's window.
+
 ## Release
 
 Push a `v*` tag; the workflow builds Linux, macOS and Windows binaries
